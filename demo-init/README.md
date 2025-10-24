@@ -19,3 +19,8 @@
 * Dependencies
   * Tomcats JSP Parser
   * JSTL
+
+#### 3. Setup DB
+
+* Dependencies
+  * H2 Database for sample test
