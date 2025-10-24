@@ -6,6 +6,7 @@ import com.demoauth.member.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -16,6 +17,7 @@ import javax.servlet.http.HttpSession;
 @RequiredArgsConstructor
 public class AuthService {
     private final MemberService memberService;
+    private final PasswordEncoder passwordEncoder;
 
     public boolean processLogin(LoginDto loginDto, HttpServletRequest request) {
         MemberDto memberInfo = memberService.selectMember(loginDto.getLoginId());
@@ -41,7 +43,8 @@ public class AuthService {
         session.invalidate();
     }
 
-    private boolean isMatchPassword(String pw1, String pw2) {
-        return StringUtils.equals(pw1, pw2);
+    private boolean isMatchPassword(String encodedPassword, String rawPassword) {
+        return passwordEncoder.matches(rawPassword, encodedPassword);
+        //return StringUtils.equals(pw1, pw2);
     }
 }

@@ -58,3 +58,8 @@ HttpSecurity
 - csrf
 - cors
 ```
+
+#### 5-2. Set PasswordEncoder
+
+* register BCryptPasswordEncoder bean
+* encrypt Member's password
