@@ -1,9 +1,11 @@
 package com.demoinit.config;
 
 import lombok.RequiredArgsConstructor;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ResourceLoader;
@@ -13,6 +15,7 @@ import javax.sql.DataSource;
 
 @Configuration
 @RequiredArgsConstructor
+@MapperScan(basePackages = "com.demoinit", annotationClass = Mapper.class, sqlSessionFactoryRef = "sqlSessionFactory")
 public class MybatisConfig {
     public static final String CONFIG_LOCATION_PATH = "classpath:mybatis/mybatis-config.xml";
     public static final String MAPPER_LOCATIONS_PATH = "classpath:mybatis/mappers/**/*.xml";
