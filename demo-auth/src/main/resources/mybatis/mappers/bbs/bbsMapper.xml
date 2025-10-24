@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demoauth.bbs.service.BbsMapper">
+    <sql id="bbsListWhereClause">
+        WHERE 1=1
+        <if test="searchTitle != '' and searchTitle != null">
+            AND BBS_TITLE LIKE CONCAT('%', #{searchTitle}, '%')
+        </if>
+        <if test="searchName != '' and searchName != null">
+            AND CREATE_NAME LIKE CONCAT('%', #{searchName}, '%')
+        </if>
+    </sql>
+
+    <select id="selectBbsListCount" resultType="java.lang.Integer">/* BbsMapper#selectBbsListCount */
+        SELECT COUNT(BBS_IDX)
+        FROM TB_BBS
+        <include refid="bbsListWhereClause"/>
+    </select>
+
+    <select id="selectBbsList" resultType="com.demoauth.bbs.model.BbsDto">/* BbsMapper#selectBbsList */
+        SELECT *
+        FROM TB_BBS
+        <include refid="bbsListWhereClause"/>
+        ORDER BY BBS_IDX DESC
+        LIMIT #{pagination.startRow}, #{pagination.listLimit}
+    </select>
+
+    <select id="selectBbs" resultType="com.demoauth.bbs.model.BbsDto">/* BbsMapper#selectBbs */
+        SELECT *
+        FROM TB_BBS
+        WHERE BBS_IDX = #{bbsIdx}
+    </select>
+
+    <insert id="insertBbs">/* BbsMapper#insertBbs */
+        <selectKey keyProperty="bbsIdx" resultType="int" order="BEFORE">
+            SELECT NVL(MAX(BBS_IDX), 0) + 1 FROM TB_BBS
+        </selectKey>
+        INSERT INTO TB_BBS(BBS_IDX, BBS_TITLE, BBS_CONTENT, CREATE_ID, CREATE_NAME, CREATE_DATE)
+        VALUES(#{bbsIdx}, #{bbsTitle}, #{bbsContent}, #{createId}, #{createName}, NOW())
+    </insert>
+
+    <update id="updateBbs">/* BbsMapper.updateBbs */
+        UPDATE TB_BBS
+        SET BBS_IDX = #{bbsIdx},
+            BBS_TITLE = #{bbsTitle},
+            BBS_CONTENT = #{bbsContent},
+            MODIFY_ID = #{modifyId},
+            MODIFY_NAME = #{modifyName},
+            MODIFY_DATE = NOW()
+        WHERE BBS_IDX = #{bbsIdx}
+    </update>
+
+    <delete id="deleteBbs">/* BbsMapper#deleteBbs */
+        DELETE FROM TB_BBS
+        WHERE BBS_IDX = #{bbsIdx}
+    </delete>
+</mapper>
