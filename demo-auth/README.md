@@ -10,3 +10,11 @@ package bbs - controller - MemberController
             - service    - MemberService
                          - MemberMapper
 ```
+
+#### 3. Simple Member
+
+* list
+* add
+* view
+* update
+* delete
