@@ -1,0 +1,15 @@
+# Getting Started
+
+#### 1. Spring Initializr
+
+* Project Name : demo-bbs
+* Language : Java
+* Build Type : Maven
+* JDK : 17
+* Java : 17
+* Packaging : War
+* Spring Boot : 2.7.18
+* Dependencies
+    * Spring Web
+    * Spring Boot DevTools
+    * Lombok
