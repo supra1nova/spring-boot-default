@@ -12,3 +12,7 @@ SpringBoot 2.7.18 버전대 기본 세팅
 
 * 기본형 게시판
 * 일반 Pagination
+
+#### 3. demo-hierarchical-bbs
+
+* 계층형 게시판
