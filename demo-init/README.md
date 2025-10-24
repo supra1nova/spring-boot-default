@@ -24,3 +24,8 @@
 
 * Dependencies
   * H2 Database for sample test
+
+#### 3-1. log4jdbc & logback
+
+* Dependencies
+  * log4jdbc
