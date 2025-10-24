@@ -24,13 +24,11 @@ public class BbsController {
 
     @GetMapping("/list")
     public String list(@ModelAttribute("searchInfo") BbsSearchDto searchDto, HttpServletRequest request, Model model) {
-        searchDto.setUrl(request);
         int listCount = bbsService.selectBbsListCount(searchDto);
         searchDto.setListCount(listCount);
-        searchDto.calcPageInfo();
         List<BbsDto> list = bbsService.selectBbsList(searchDto);
         model.addAttribute("list", list);
-        model.addAttribute("pagination", searchDto);
+        model.addAttribute("pagination", searchDto.getPagination());
         return "bbs/list";
     }
 

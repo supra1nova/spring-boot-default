@@ -26,3 +26,7 @@ package bbs - controller - BbsController
 #### 5. Simple pagination
 
 * simple pagination on list
+
+#### 5-1. Refactor pagination
+
+* refactor pagination utils
