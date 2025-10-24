@@ -42,3 +42,19 @@ interface HandlerInterceptor
 - postHandle : called after the handler is executed
 - afterCompletion : called after the complete request is finished and the view is generated
 ```
+
+### 5. Encrypt Password
+
+#### 5-1. Configure Spring Security
+
+* add dependency
+    * spring-boot-starter-security
+* set security configuration
+
+```
+HttpSecurity
+
+- formLogin
+- csrf
+- cors
+```
