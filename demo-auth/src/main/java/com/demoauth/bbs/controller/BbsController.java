@@ -3,6 +3,7 @@ package com.demoauth.bbs.controller;
 import com.demoauth.bbs.model.BbsDto;
 import com.demoauth.bbs.model.BbsSearchDto;
 import com.demoauth.bbs.service.BbsService;
+import com.demoauth.utils.CommonUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,6 +25,9 @@ public class BbsController {
 
     @GetMapping("/list")
     public String list(@ModelAttribute("searchInfo") BbsSearchDto searchDto, HttpServletRequest request, Model model) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         int listCount = bbsService.selectBbsListCount(searchDto);
         searchDto.setListCount(listCount);
         List<BbsDto> list = bbsService.selectBbsList(searchDto);
@@ -40,12 +44,18 @@ public class BbsController {
 
     @PostMapping("/add")
     public String addProc(@ModelAttribute BbsDto bbsDto) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         bbsService.insertBbs(bbsDto);
         return "redirect:/bbs/view/" + bbsDto.getBbsIdx();
     }
 
     @GetMapping("/view/{bbsIdx}")
     public String view(@PathVariable("bbsIdx") Integer bbsIdx, Model model) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         BbsDto bbsDto = bbsService.selectBbs(bbsIdx);
         bbsDto.setBbsContent(bbsDto.getBbsContent().replaceAll("\r\n|\r|\n", "<br>"));
         model.addAttribute("info", bbsDto);
@@ -54,6 +64,9 @@ public class BbsController {
 
     @GetMapping("/update/{bbsIdx}")
     public String update(@PathVariable("bbsIdx") Integer bbsIdx, Model model) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         BbsDto bbsDto = bbsService.selectBbs(bbsIdx);
         model.addAttribute("info", bbsDto);
         return "list";
@@ -61,12 +74,18 @@ public class BbsController {
 
     @PostMapping("/update")
     public String updateProc(@ModelAttribute BbsDto bbsDto) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         bbsService.updateBbs(bbsDto);
         return "redirect:/bbs/view/" + bbsDto.getBbsIdx();
     }
 
     @PostMapping("/delete")
     public String deleteProc(@ModelAttribute BbsDto bbsDto) {
+        if (!CommonUtils.isLogin()) {
+            return "redirect:/auth/login";
+        }
         bbsService.deleteBbs(bbsDto);
         return "redirect:/bbs/list";
     }

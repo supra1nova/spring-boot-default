@@ -22,3 +22,7 @@ package bbs - controller - MemberController
 #### 4-1. Add sign in feature
 
 * login
+
+#### 4-2. Add authenticate feature on controller
+
+* Check isLogin logic on controller
