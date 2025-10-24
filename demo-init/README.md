@@ -29,3 +29,9 @@
 
 * Dependencies
   * log4jdbc
+
+#### 4. Setup Mybatis Config
+
+* Dependencies
+  * Mybatis
+* configuration for mybatis ORM
