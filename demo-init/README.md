@@ -13,3 +13,9 @@
     * Spring Web
     * Spring Boot DevTools
     * Lombok
+
+#### 2. Setup JSP
+
+* Dependencies
+  * Tomcats JSP Parser
+  * JSTL
