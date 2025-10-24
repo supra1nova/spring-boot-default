@@ -26,3 +26,7 @@ package bbs - controller - MemberController
 #### 4-2. Add authenticate feature on controller
 
 * Check isLogin logic on controller
+
+#### 4-3. Add sign out feature
+
+* logout

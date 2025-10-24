@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 
 @Controller
 @RequiredArgsConstructor
@@ -34,5 +35,11 @@ public class AuthController {
             return "redirect:/bbs/list";
         }
         return "auth/login";
+    }
+
+    @GetMapping("/auth/logout")
+    public String logoutProc(HttpSession session) {
+        authService.processLogout(session);
+        return "redirect:/auth/login";
     }
 }

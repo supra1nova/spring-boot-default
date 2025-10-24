@@ -7,6 +7,9 @@
 </head>
 <body>
 <div class="container">
+    <div style="text-align: right">
+        <a href="/auth/logout">Logout</a>
+    </div>
     <div>
         <h2>Update</h2>
     </div>

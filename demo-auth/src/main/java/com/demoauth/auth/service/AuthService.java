@@ -37,6 +37,10 @@ public class AuthService {
         return true;
     }
 
+    public void processLogout(HttpSession session) {
+        session.invalidate();
+    }
+
     private boolean isMatchPassword(String pw1, String pw2) {
         return StringUtils.equals(pw1, pw2);
     }
