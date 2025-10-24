@@ -25,9 +25,6 @@ public class MemberController {
 
     @GetMapping("/list")
     public String list(@ModelAttribute("searchInfo") MemberSearchDto searchDto, HttpServletRequest request, Model model) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         int listCount = memberService.selectMemberListCount(searchDto);
         searchDto.setListCount(listCount);
         List<MemberDto> list = memberService.selectMemberList(searchDto);
@@ -38,26 +35,17 @@ public class MemberController {
 
     @GetMapping("/add")
     public String add() {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         return "member/add";
     }
 
     @PostMapping("/add")
     public String addProc(@ModelAttribute MemberDto memberDto) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         memberService.insertMember(memberDto);
         return "redirect:/member/view/" + memberDto.getMemberId();
     }
 
     @GetMapping("/view/{memberId}")
     public String view(@PathVariable("memberId") String memberId, Model model) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         MemberDto memberDto = memberService.selectMember(memberId);
         model.addAttribute("info", memberDto);
         return "member/view";
@@ -65,9 +53,6 @@ public class MemberController {
 
     @GetMapping("/update/{memberId}")
     public String update(@PathVariable("memberId") String memberId, Model model) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         MemberDto memberDto = memberService.selectMember(memberId);
         model.addAttribute("info", memberDto);
         return "member/update";
@@ -75,18 +60,12 @@ public class MemberController {
 
     @PostMapping("/update")
     public String updateProc(@ModelAttribute MemberDto memberDto) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         memberService.updateMember(memberDto);
         return "redirect:/member/view/" + memberDto.getMemberId();
     }
 
     @PostMapping("/delete")
     public String deleteProc(@ModelAttribute MemberDto memberDto) {
-        if (!CommonUtils.isLogin()) {
-            return "redirect:/auth/login";
-        }
         memberService.deleteMember(memberDto);
         return "redirect:/member/list";
     }

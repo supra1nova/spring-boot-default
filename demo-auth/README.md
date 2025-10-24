@@ -30,3 +30,15 @@ package bbs - controller - MemberController
 #### 4-3. Add sign out feature
 
 * logout
+
+#### 4-4. Refactor sign in logic
+
+* refactor sign in logic, using interceptor
+
+```
+interface HandlerInterceptor
+
+- preHandle : called before the execution of the actual handler
+- postHandle : called after the handler is executed
+- afterCompletion : called after the complete request is finished and the view is generated
+```
