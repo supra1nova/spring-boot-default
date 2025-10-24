@@ -11,10 +11,14 @@ package bbs - controller - MemberController
                          - MemberMapper
 ```
 
-#### 3. Simple Member
+#### 3. CRUD Member
 
 * list
 * add
 * view
 * update
 * delete
+
+#### 4-1. Add sign in feature
+
+* login
