@@ -4,29 +4,37 @@
 <html>
 <head>
     <title>Title</title>
-    <style>
-        table {
-            width: 100%;
-            border: 1px solid #444444;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid #444444;
-            padding: 10px;
-        }
-
-        .container {
-            padding: 20px 0;
-            width: 1200px;
-            margin: 0 auto;
-        }
-    </style>
+    <link href="/css/style.css" rel="stylesheet">
+    <script src="/js/libs/jquery-3.7.0.min.js"></script>
 </head>
 <body>
 <div class="container">
     <div>
         <h2>List</h2>
+    </div>
+
+    <div style="border: 1px solid #ddd">
+        <div>
+            <h3>Search Form</h3>
+        </div>
+        <form id="searchForm" method="get" action="/bbs/list" autocomplete="off">
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <td>
+                        <input type="text" name="searchTitle" value="${searchInfo.searchTitle}">
+                    </td>
+                    <th>Writer</th>
+                    <td>
+                        <input type="text" name="searchName" value="${searchInfo.searchName}">
+                    </td>
+                </tr>
+            </table>
+            <div style="text-align: right;padding: 10px">
+                <button type="submit">Search</button>
+                <button type="button" onclick="fnReset()">Reset</button>
+            </div>
+        </form>
     </div>
 
     <table>

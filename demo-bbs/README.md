@@ -11,10 +11,14 @@ package bbs - controller - BbsController
                          - BbsMapper
 ```
 
-#### 3. Simple bbs
+#### 3. CRUD Simple bbs
 
 * list without search, paging
 * add
 * view
 * update
 * delete
+
+#### 4. Add search feature
+
+* simple search on list

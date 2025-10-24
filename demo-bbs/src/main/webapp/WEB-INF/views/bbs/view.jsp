@@ -2,24 +2,7 @@
 <html>
 <head>
     <title>Title</title>
-    <style>
-        table {
-            width: 100%;
-            border: 1px solid #444444;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid #444444;
-            padding: 10px;
-        }
-
-        .container {
-            padding: 20px 0;
-            width: 1200px;
-            margin: 0 auto;
-        }
-    </style>
+    <link href="/css/style.css" rel="stylesheet">
     <script src="/js/libs/jquery-3.7.0.min.js"></script>
 </head>
 <body>

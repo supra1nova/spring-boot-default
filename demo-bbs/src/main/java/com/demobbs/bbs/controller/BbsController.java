@@ -1,6 +1,7 @@
 package com.demobbs.bbs.controller;
 
 import com.demobbs.bbs.model.BbsDto;
+import com.demobbs.bbs.model.BbsSearchDto;
 import com.demobbs.bbs.service.BbsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -21,8 +22,8 @@ public class BbsController {
     }
 
     @GetMapping("/list")
-    public String list(Model model) {
-        List<BbsDto> list = bbsService.selectBbsList();
+    public String list(@ModelAttribute("searchInfo") BbsSearchDto searchDto, Model model) {
+        List<BbsDto> list = bbsService.selectBbsList(searchDto);
         model.addAttribute("list", list);
         return "bbs/list";
     }

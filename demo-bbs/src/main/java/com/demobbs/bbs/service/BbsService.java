@@ -1,6 +1,7 @@
 package com.demobbs.bbs.service;
 
 import com.demobbs.bbs.model.BbsDto;
+import com.demobbs.bbs.model.BbsSearchDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +12,8 @@ import java.util.List;
 public class BbsService {
     private final BbsMapper bbsMapper;
 
-    public List<BbsDto> selectBbsList() {
-        return bbsMapper.selectBbsList();
+    public List<BbsDto> selectBbsList(BbsSearchDto searchDto) {
+        return bbsMapper.selectBbsList(searchDto);
     }
 
     public BbsDto selectBbs(Integer bbsIdx) {

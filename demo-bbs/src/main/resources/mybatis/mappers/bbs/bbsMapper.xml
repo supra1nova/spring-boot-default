@@ -6,6 +6,13 @@
     <select id="selectBbsList" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbsList */
         SELECT *
         FROM TB_BBS
+        WHERE 1=1
+        <if test="searchTitle != '' and searchTitle != null">
+            AND BBS_TITLE LIKE CONCAT('%', #{searchTitle}, '%')
+        </if>
+        <if test="searchName != '' and searchName != null">
+            AND CREATE_NAME LIKE CONCAT('%', #{searchName}, '%')
+        </if>
         ORDER BY BBS_IDX DESC
     </select>
 
