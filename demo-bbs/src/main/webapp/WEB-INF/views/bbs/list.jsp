@@ -68,6 +68,46 @@
         </tbody>
     </table>
 
+    <div class="pagination">
+        <ul>
+            <c:if test="${pagination.first}">
+                <li>
+                    <a href="${pagination.url}${pagination.urlParams}=1">First</a>
+                </li>
+            </c:if>
+            <c:if test="${pagination.prev}">
+                <li>
+                    <a href="${pagination.url}${pagination.urlParams}=${pagination.blockStartPage - pagination.blockSize}">Prev</a>
+                </li>
+            </c:if>
+
+            <c:forEach var="idx" begin="${pagination.blockStartPage}"
+                       end="${pagination.blockEndPage}">
+                <c:if test="${idx != pagination.page}">
+                    <li>
+                        <a href="${pagination.url}${pagination.urlParams}=${idx}">${idx}</a>
+                    </li>
+                </c:if>
+                <c:if test="${idx == pagination.page}">
+                    <li>
+                            ${idx}
+                    </li>
+                </c:if>
+            </c:forEach>
+
+            <c:if test="${pagination.next}">
+                <li>
+                    <a href="${pagination.url}${pagination.urlParams}=${pagination.blockEndPage + 1}">Next</a>
+                </li>
+            </c:if>
+            <c:if test="${pagination.last}">
+                <li>
+                    <a href="${pagination.url}${pagination.urlParams}=${pagination.totalPageCount}">Last</a>
+                </li>
+            </c:if>
+        </ul>
+    </div>
+
     <div style="text-align: center;padding: 10px">
         <button type="button" onclick="location.href='/bbs/add'">Add</button>
     </div>

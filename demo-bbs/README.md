@@ -22,3 +22,7 @@ package bbs - controller - BbsController
 #### 4. Add search feature
 
 * simple search on list
+
+#### 5. Simple pagination
+
+* simple pagination on list

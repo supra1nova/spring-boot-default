@@ -8,6 +8,8 @@ import java.util.List;
 
 @Mapper
 public interface BbsMapper {
+    int selectBbsListCount(BbsSearchDto searchDto);
+
     List<BbsDto> selectBbsList(BbsSearchDto searchDto);
 
     BbsDto selectBbs(Integer bbsIdx);

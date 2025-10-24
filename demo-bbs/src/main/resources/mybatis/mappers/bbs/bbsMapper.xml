@@ -3,9 +3,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.demobbs.bbs.service.BbsMapper">
-    <select id="selectBbsList" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbsList */
-        SELECT *
-        FROM TB_BBS
+    <sql id="bbsListWhereClause">
         WHERE 1=1
         <if test="searchTitle != '' and searchTitle != null">
             AND BBS_TITLE LIKE CONCAT('%', #{searchTitle}, '%')
@@ -13,7 +11,20 @@
         <if test="searchName != '' and searchName != null">
             AND CREATE_NAME LIKE CONCAT('%', #{searchName}, '%')
         </if>
+    </sql>
+
+    <select id="selectBbsListCount" resultType="java.lang.Integer">/* BbsMapper#selectBbsListCount */
+        SELECT COUNT(BBS_IDX)
+        FROM TB_BBS
+        <include refid="bbsListWhereClause"/>
+    </select>
+
+    <select id="selectBbsList" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbsList */
+        SELECT *
+        FROM TB_BBS
+        <include refid="bbsListWhereClause"/>
         ORDER BY BBS_IDX DESC
+        LIMIT #{startRow}, #{listLimit}
     </select>
 
     <select id="selectBbs" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbs */

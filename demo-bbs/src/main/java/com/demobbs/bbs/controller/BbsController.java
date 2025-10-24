@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @Controller
@@ -22,11 +23,17 @@ public class BbsController {
     }
 
     @GetMapping("/list")
-    public String list(@ModelAttribute("searchInfo") BbsSearchDto searchDto, Model model) {
+    public String list(@ModelAttribute("searchInfo") BbsSearchDto searchDto, HttpServletRequest request, Model model) {
+        searchDto.setUrl(request);
+        int listCount = bbsService.selectBbsListCount(searchDto);
+        searchDto.setListCount(listCount);
+        searchDto.calcPageInfo();
         List<BbsDto> list = bbsService.selectBbsList(searchDto);
         model.addAttribute("list", list);
+        model.addAttribute("pagination", searchDto);
         return "bbs/list";
     }
+
 
     @GetMapping("/add")
     public String add() {

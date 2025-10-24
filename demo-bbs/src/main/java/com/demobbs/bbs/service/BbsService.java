@@ -12,6 +12,10 @@ import java.util.List;
 public class BbsService {
     private final BbsMapper bbsMapper;
 
+    public int selectBbsListCount(BbsSearchDto searchDto) {
+        return bbsMapper.selectBbsListCount(searchDto);
+    }
+
     public List<BbsDto> selectBbsList(BbsSearchDto searchDto) {
         return bbsMapper.selectBbsList(searchDto);
     }
