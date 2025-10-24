@@ -54,8 +54,13 @@
         <c:if test="${!empty list}">
             <c:forEach var="item" items="${list}">
                 <tr>
-                    <td>${item.bbsIdx}</td>
-                    <td><a href="/bbs/view/${item.bbsIdx}">${item.bbsTitle}</a></td>
+                    <td><c:if test="${item.bbsDepth eq 0}">${item.bbsIdx}</c:if></td>
+                    <td>
+                        <c:if test="${item.bbsDepth > 0}">
+                            <c:forEach var="indent" begin="1" end="${item.bbsDepth}">&emsp;</c:forEach>ㄴ
+                        </c:if>
+                        <a href="/bbs/view/${item.bbsIdx}">${item.bbsTitle}</a>
+                    </td>
                     <td>${item.createName}</td>
                 </tr>
             </c:forEach>

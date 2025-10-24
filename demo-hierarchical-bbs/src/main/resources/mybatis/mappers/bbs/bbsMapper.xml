@@ -23,7 +23,7 @@
         SELECT *
         FROM TB_BBS
         <include refid="bbsListWhereClause"/>
-        ORDER BY BBS_IDX DESC
+        ORDER BY BBS_GROUP DESC, BBS_ORDER ASC
         LIMIT #{pagination.startRow}, #{pagination.listLimit}
     </select>
 
@@ -37,8 +37,8 @@
         <selectKey keyProperty="bbsIdx" resultType="int" order="BEFORE">
             SELECT NVL(MAX(BBS_IDX), 0) + 1 FROM TB_BBS
         </selectKey>
-        INSERT INTO TB_BBS(BBS_IDX, BBS_TITLE, BBS_CONTENT, CREATE_ID, CREATE_NAME, CREATE_DATE)
-        VALUES(#{bbsIdx}, #{bbsTitle}, #{bbsContent}, #{createId}, #{createName}, NOW())
+        INSERT INTO TB_BBS(BBS_IDX, BBS_TITLE, BBS_CONTENT, BBS_GROUP, BBS_ORDER, BBS_DEPTH, CREATE_ID, CREATE_NAME, CREATE_DATE)
+        VALUES(#{bbsIdx}, #{bbsTitle}, #{bbsContent}, #{bbsIdx}, 0, 0, #{createId}, #{createName}, NOW())
     </insert>
 
     <update id="updateBbs">/* BbsMapper.updateBbs */
@@ -56,4 +56,19 @@
         DELETE FROM TB_BBS
         WHERE BBS_IDX = #{bbsIdx}
     </delete>
+
+    <update id="updateBbsReplyOrder">/* BbsMapper#updateBbsReplyOrder */
+        UPDATE TB_BBS
+        SET BBS_ORDER = BBS_ORDER + 1
+        WHERE BBS_GROUP = #{bbsGroup}
+          AND BBS_ORDER > #{bbsOrder}
+    </update>
+
+    <insert id="insertBbsReply">/* BbsMapper#insertBbsReply */
+        <selectKey keyProperty="bbsIdx" resultType="int" order="BEFORE">
+            SELECT NVL(MAX(BBS_IDX), 0) + 1 FROM TB_BBS
+        </selectKey>
+        INSERT INTO TB_BBS(BBS_IDX, BBS_TITLE, BBS_CONTENT, BBS_GROUP, BBS_ORDER, BBS_DEPTH, CREATE_ID, CREATE_NAME, CREATE_DATE)
+        VALUES(#{bbsIdx}, #{bbsTitle}, #{bbsContent}, #{bbsGroup}, #{bbsOrder} + 1, #{bbsDepth} + 1, #{createId}, #{createName}, NOW())
+    </insert>
 </mapper>

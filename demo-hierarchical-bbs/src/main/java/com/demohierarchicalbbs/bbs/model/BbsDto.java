@@ -12,6 +12,10 @@ public class BbsDto {
     private String bbsTitle;
     private String bbsContent;
 
+    private Integer bbsGroup;
+    private Integer bbsOrder;
+    private Integer bbsDepth;
+
     private String createId;
     private String createName;
     private String createDate;
@@ -24,6 +28,9 @@ public class BbsDto {
         bbsVo.setBbsIdx(bbsIdx);
         bbsVo.setBbsTitle(bbsTitle);
         bbsVo.setBbsContent(bbsContent);
+        bbsVo.setBbsGroup(bbsGroup);
+        bbsVo.setBbsOrder(bbsOrder);
+        bbsVo.setBbsDepth(bbsDepth);
         bbsVo.setCreateId(createId);
         bbsVo.setCreateName(createName);
         bbsVo.setModifyId(modifyId);
@@ -38,6 +45,10 @@ public class BbsDto {
         private Integer bbsIdx;
         private String bbsTitle;
         private String bbsContent;
+
+        private Integer bbsGroup;
+        private Integer bbsOrder;
+        private Integer bbsDepth;
 
         private String createId;
         private String createName;

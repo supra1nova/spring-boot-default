@@ -32,6 +32,7 @@
         <button type="button" onclick="location.href='/bbs/list'">List</button>
         <button type="button" onclick="location.href='/bbs/update/${info.bbsIdx}'">Update</button>
         <button type="button" onclick="fnDelete(${info.bbsIdx})">Delete</button>
+        <button type="button" onclick="location.href='/bbs/reply/${info.bbsIdx}'">Reply</button>
     </div>
 </div>
 <form id="deleteForm" method="post" action="/bbs/delete">

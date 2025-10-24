@@ -41,6 +41,13 @@ public class BbsService {
         bbsMapper.deleteBbs(bbsDto.toEntity());
     }
 
+    // reply
+    public void insertBbsReply(BbsDto bbsDto) {
+        setBbsUserInfo(bbsDto);
+        bbsMapper.updateBbsReplyOrder(bbsDto);
+        bbsMapper.insertBbsReply(bbsDto.toEntity());
+    }
+
     private void setBbsUserInfo(BbsDto bbsDto) {
         bbsDto.setCreateId("testId");
         bbsDto.setCreateName("testName");
@@ -58,5 +65,18 @@ public class BbsService {
             vo.setCreateName("TestName" + (i / 8 + 1));
             bbsMapper.insertBbs(vo);
         }
+
+        // reply
+        BbsDto.BbsVo vo = new BbsDto.BbsVo();
+        vo.setBbsIdx(120);
+        vo.setBbsTitle("Re: Test Title 119");
+        String content = "1234<br><br>-------Original Message-------<br><br>Test Content 119<br><br><br><br>line peed";
+        vo.setBbsContent(content.replaceAll("<br>", "\r\n"));
+        vo.setBbsGroup(119);
+        vo.setBbsOrder(0);
+        vo.setBbsDepth(0);
+        vo.setCreateId("testId");
+        vo.setCreateName("TestName");
+        bbsMapper.insertBbsReply(vo);
     }
 }

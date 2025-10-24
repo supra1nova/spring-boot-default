@@ -19,4 +19,8 @@ public interface BbsMapper {
     void updateBbs(BbsDto.BbsVo entity);
 
     void deleteBbs(BbsDto.BbsVo entity);
+
+    void updateBbsReplyOrder(BbsDto bbsDto);
+
+    void insertBbsReply(BbsDto.BbsVo entity);
 }

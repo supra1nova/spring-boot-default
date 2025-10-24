@@ -71,6 +71,18 @@ public class BbsController {
         return "redirect:/bbs/list";
     }
 
+    @GetMapping("/reply/{bbsIdx}")
+    public String reply(@PathVariable("bbsIdx") Integer bbsIdx, Model model) {
+        BbsDto bbsDto = bbsService.selectBbs(bbsIdx);
+        model.addAttribute("info", bbsDto);
+        return "bbs/reply";
+    }
+
+    @PostMapping("/reply")
+    public String replyProc(@ModelAttribute BbsDto bbsDto) {
+        bbsService.insertBbsReply(bbsDto);
+        return "redirect:/bbs/list";
+    }
 
     // for Test Dummy Data
     @GetMapping("/data")
