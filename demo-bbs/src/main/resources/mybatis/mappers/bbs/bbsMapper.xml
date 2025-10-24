@@ -3,4 +3,39 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.demobbs.bbs.service.BbsMapper">
+    <select id="selectBbsList" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbsList */
+        SELECT *
+        FROM TB_BBS
+        ORDER BY BBS_IDX DESC
+    </select>
+
+    <select id="selectBbs" resultType="com.demobbs.bbs.model.BbsDto">/* BbsMapper#selectBbs */
+        SELECT *
+        FROM TB_BBS
+        WHERE BBS_IDX = #{bbsIdx}
+    </select>
+
+    <insert id="insertBbs">/* BbsMapper#insertBbs */
+        <selectKey keyProperty="bbsIdx" resultType="int" order="BEFORE">
+            SELECT NVL(MAX(BBS_IDX), 0) + 1 FROM TB_BBS
+        </selectKey>
+        INSERT INTO TB_BBS(BBS_IDX, BBS_TITLE, BBS_CONTENT, CREATE_ID, CREATE_NAME, CREATE_DATE)
+        VALUES(#{bbsIdx}, #{bbsTitle}, #{bbsContent}, #{createId}, #{createName}, NOW())
+    </insert>
+
+    <update id="updateBbs">/* BbsMapper.updateBbs */
+        UPDATE TB_BBS
+        SET BBS_IDX = #{bbsIdx},
+            BBS_TITLE = #{bbsTitle},
+            BBS_CONTENT = #{bbsContent},
+            MODIFY_ID = #{modifyId},
+            MODIFY_NAME = #{modifyName},
+            MODIFY_DATE = NOW()
+        WHERE BBS_IDX = #{bbsIdx}
+    </update>
+
+    <delete id="deleteBbs">/* BbsMapper#deleteBbs */
+        DELETE FROM TB_BBS
+        WHERE BBS_IDX = #{bbsIdx}
+    </delete>
 </mapper>
