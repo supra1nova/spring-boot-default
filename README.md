@@ -1,16 +1,14 @@
 # Spring Boot Default
 
-> Java, Spring Boot 2.7.18, Maven, Mybatis, JSP 환경에서 로그인 및 게시판을 구현을 통해 내용 정리를 목적으로 함.
->
-> (편의 상 Database는 H2 memory DB로 처리함.)
-
 ## 개요
-SpringBoot 2.7.18 버전대 기본 세팅
+> Java, Spring Boot 2.7.18, Maven, Mybatis, JSP 환경에서 일반/계층형 게시판 및 로그인 구현을 통한 내용 정리를 목적으로 함.
+>
+> (편의 상 Database는 H2 memory DB 사용, 멀티 모듈 프로젝트 구조로 생성.)
 
 #### 1. demo-init
 
 * 스프링부트 기본 프로젝트 설정
-* Spring Boot 2.7.12, JDK 17, Maven, JSP, Log4jdbc, MyBatis
+* Spring Boot 2.7.18, JDK 17, Maven, JSP, Log4jdbc, MyBatis
 
 #### 2. demo-bbs
 
