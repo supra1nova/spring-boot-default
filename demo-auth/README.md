@@ -63,3 +63,7 @@ HttpSecurity
 
 * register BCryptPasswordEncoder bean
 * encrypt Member's password
+
+#### 5-3. Refactor PasswordEncoder application
+
+* move password encoding logic to model

@@ -29,14 +29,14 @@ public class MemberService {
 
     public void insertMember(MemberDto memberDto) {
         setMemberInfo(memberDto);
-        memberDto.setMemberPassword(passwordEncoder.encode(memberDto.getMemberPassword()));
+        memberDto.encodePassword(passwordEncoder);
         memberMapper.insertMember(memberDto.toEntity());
     }
 
     public void updateMember(MemberDto memberDto) {
         setMemberInfo(memberDto);
         if (StringUtils.isNotBlank(memberDto.getMemberPassword())) {
-            memberDto.setMemberPassword(passwordEncoder.encode(memberDto.getMemberPassword()));
+            memberDto.encodePassword(passwordEncoder);
         }
         memberMapper.updateMember(memberDto.toEntity());
     }

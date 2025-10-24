@@ -3,6 +3,7 @@ package com.demoauth.member.model;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Getter
 @Setter
@@ -34,6 +35,10 @@ public class MemberDto {
         memberVo.setModifyName(modifyName);
 
         return memberVo;
+    }
+
+    public void encodePassword(PasswordEncoder passwordEncoder) {
+        this.memberPassword = passwordEncoder.encode(this.memberPassword);
     }
 
     @Getter
